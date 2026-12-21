@@ -1,0 +1,45 @@
+name: Build Windows VST3
+
+on: [push, workflow_dispatch]
+
+jobs:
+
+  build:
+
+    runs-on: windows-latest
+
+    defaults:
+
+      run:
+
+        shell: bash
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - name: Get VST3 SDK
+
+        run: |
+
+          git clone --depth 1 https://github.com/steinbergmedia/vst3sdk.git sdk
+
+          cd sdk
+
+          git submodule update --init --depth 1 base cmake pluginterfaces public.sdk
+
+      - name: Build
+
+        run: |
+
+          cmake -S . -B build -DVST3_SDK_ROOT="$PWD/sdk"
+
+          cmake --build build --config Release
+
+      - uses: actions/upload-artifact@v4
+
+        with:
+
+          name: VocalFrontEnd-vst3
+
+          path: build/VST3/Release/VocalFrontEnd.vst3
