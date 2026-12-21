@@ -38,7 +38,7 @@ const FUID kControllerUID(0x5A1D0C12, 0x7B3E4F20, 0x9C6A1D55, 0x0E2F7A82);
 struct Biquad {
     double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
     void setHighpass(double f, double q, double fs) {
-        double w = 2.0 * M_PI * f / fs, c = std::cos(w), s = std::sin(w);
+        double w = 2.0 * 3.14159265358979 * f / fs, c = std::cos(w), s = std::sin(w);
         double al = s / (2.0 * q), a0 = 1.0 + al;
         b0 = (1.0 + c) * 0.5 / a0; b1 = -(1.0 + c) / a0; b2 = b0;
         a1 = -2.0 * c / a0; a2 = (1.0 - al) / a0;
